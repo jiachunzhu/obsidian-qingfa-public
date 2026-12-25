@@ -1,7 +1,7 @@
 {
   "id": "obsidian-qingfa",
   "name": "Obsidian 轻发助手",
-  "version": "4.3.8",
+  "version": "4.6.6",
   "minAppVersion": "1.4.0",
   "description": "Obsidian 一站式创作与分发插件：内置公众号排版预览与图卡工坊，支持本机浏览器或指纹浏览器零图床一键同步至微信公众号、知乎、百家号、搜狐号、今日头条。",
   "author": "春歌",
