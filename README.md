@@ -16,10 +16,10 @@
 - 真实手机框实时预览，一键带内联 CSS 样式复制直粘公众号后台。
 
 ### 2. 主流图文平台一键同步（持续扩展）
-- 目前已支持 **微信公众号、知乎、百家号、搜狐号、今日头条**，后续将通过云端规则热更新持续扩展接入更多内容平台；
+- 目前已支持 **微信公众号、知乎、百家号、搜狐号、今日头条**，后续将持续扩展接入更多内容平台；
 - **零图床本地直传**：无需折腾 OSS 或第三方图床，本地配图直接无损上传并插回原位，自动清理多余空行并设置单图封面；
 - 支持 **存草稿（手动复核）** 与 **全自动单图封面发布**，同步完成自动回写 Frontmatter 发布台账；
-- 配合本仓库附带的极简 **Edge / Chrome 透传扩展**（`browser-extension/`）直连本机常用浏览器；机构版专属支持按目录绑定指纹浏览器多开与防串号拦截。
+- 配合本仓库提供的极简 **Edge / Chrome 浏览器扩展**（`obsidian-qingfa-extension.zip` / `browser-extension/`），仅通过本机 `127.0.0.1` 通信，直接复用你平时已登录的浏览器账号，绝不收集、不上传任何 Cookie、密码或笔记正文。
 
 ### 3. 内置全功能图卡工作室
 - Obsidian 笔记实时联动生成小红书 / 抖音多页竖图与 **`2.35:1` 微信公众号头图**（`1800×766`）；
@@ -28,36 +28,49 @@
 
 ---
 
-## 安装方式
+## 完整安装教程（共 2 步，均为必装）
 
-### 方式一：通过 GitHub Releases 手动安装（推荐）
-1. 前往本仓库右侧 **[Releases](https://github.com/jiachunzhu/obsidian-qingfa-public/releases)** 下载最新版本的 `main.js`、`manifest.json`、`styles.css`、`THIRD-PARTY-LICENSES.txt`；
-2. 在你的 Obsidian 知识库中新建目录：`.obsidian/plugins/obsidian-qingfa/`；
-3. 将上述 4 个文件放入该目录；
-4. 重启 Obsidian，在 **设置 → 第三方插件** 中启用 **Obsidian 轻发助手**。
+> **重要提示**：本工具由 **① Obsidian 插件** + **② Edge / Chrome 浏览器扩展** 两部分组成，**两者均需安装**才能完成多平台一键同步。
 
-### 方式二：通过 BRAT 插件一键安装与更新
+### 第 1 步：安装 Obsidian 插件（必装）
+
+#### 方式一：通过 GitHub Releases 手动安装（推荐）
+1. 前往本仓库右侧 **[Releases 最新版本页面](https://github.com/jiachunzhu/obsidian-qingfa-public/releases/latest)**，下载以下 4 个插件文件：
+   - `main.js`
+   - `manifest.json`
+   - `styles.css`
+   - `THIRD-PARTY-LICENSES.txt`
+2. 打开你的 Obsidian 知识库文件夹，进入 `.obsidian/plugins/`，新建文件夹 **`obsidian-qingfa`**；
+3. 将上述 4 个文件放入 `.obsidian/plugins/obsidian-qingfa/`；
+4. 重启 Obsidian，进入 **设置 → 第三方插件**，开启 **Obsidian 轻发助手**；
+5. 点击 Obsidian 左侧功能区的纸飞机图标，即可打开右侧常驻工作台。
+
+#### 方式二：通过 BRAT 插件自动安装与更新
 1. 在 Obsidian 社区插件市场安装并启用 **BRAT**；
-2. 打开 BRAT 设置 → **Add Beta plugin** → 输入本仓库地址：`jiachunzhu/obsidian-qingfa-public`；
-3. 点击添加并启用即可，后续可一键检查更新。
-
-### 配套 Edge / Chrome 透传扩展（可选）
-本仓库 `browser-extension/` 目录为开源透传扩展（仅监听本机 `127.0.0.1:19876` 做 CDP 桥接，不含平台业务代码）：
-1. 下载本仓库中的 `browser-extension/` 文件夹；
-2. 打开 Microsoft Edge 或 Chrome 的扩展管理页（`edge://extensions` / `chrome://extensions`），开启「开发人员模式」；
-3. 点击「加载解压缩的扩展」，选择 `browser-extension` 文件夹即可。
+2. 打开 BRAT 设置 → **Add Beta plugin** → 输入：`jiachunzhu/obsidian-qingfa-public`；
+3. 点击添加并启用即可（启用后仍需完成下方「第 2 步：安装浏览器扩展」）。
 
 ---
 
-## 版本说明
+### 第 2 步：安装 Edge / Chrome 浏览器扩展（必装）
 
-> **付费版**与**机构版**在排版预览、图卡工作室、全平台同步等全部核心功能上**完全一致**，**唯一区别在于机构版专属支持指纹浏览器多开（多账号矩阵）**。
+由于目前采用本地离线安装包分发，只需 1 分钟加载一次即可永久生效，无需反复操作：
 
-- **免费体验版（永久免费）**：本机 Edge / Chrome 每次任选 3 平台同步；排版预览 6 套主题 / 4 款 H2 / 5 款字体（字号行距字距免费）；图卡 10 套基础模板 + 9:16 / 3:4 / 1:1 比例与单张导出；
-- **付费版（单机全功能）**：全部平台无限制一键同步 + 云端规则热更新；24 套排版主题 / 14 款 H2 / 18 款字体 + 自由改主色；32 套图卡版式 + `2.35:1` 头图 + 10 款渐融构图 + 多页批量导出；
-- **机构版（含指纹浏览器多开）**：包含付费版全部功能权益，专属解锁指纹浏览器多开（比特 / AdsPower / Hubstudio）与按目录绑定防串号保护。
+1. **下载扩展压缩包**：前往 **[Releases 最新版本页面](https://github.com/jiachunzhu/obsidian-qingfa-public/releases/latest)**，下载附件 **`obsidian-qingfa-extension.zip`**；
+2. **解压到固定目录**：将压缩包解压到一个**不会被误删的固定位置**（例如 `D:\obsidian-qingfa-extension\`），确认解压后的文件夹内包含 `manifest.json`、`background.js`、`popup.html` 等文件；
+3. **打开浏览器扩展管理页**：
+   - **Microsoft Edge**：在地址栏输入 `edge://extensions` 并回车；
+   - **Google Chrome**：在地址栏输入 `chrome://extensions` 并回车；
+4. **开启开发人员模式**：打开页面上的 **「开发人员模式」**（Chrome 为右上角「开发者模式」）开关；
+5. **加载扩展文件夹**：点击 **「加载解压缩的扩展」**（Chrome 为「加载已解压的扩展程序」），选中刚才解压出来的 **`obsidian-qingfa-extension`** 文件夹；
+6. **确认连接成功**：
+   - 建议点击浏览器右上角扩展拼图图标，将 **Obsidian 轻发助手** 固定到工具栏；
+   - 保持桌面端 Obsidian 处于打开状态，浏览器右上角扩展图标亮起绿色 **`ON`** 即表示已自动连上，随时可以一键同步！
 
-更多详情与授权获取请访问官网：[www.zhishita.cn/qingfa](https://www.zhishita.cn/qingfa)
+> ⚠️ **注意事项**：
+> - 解压后的 `obsidian-qingfa-extension` 文件夹**请勿删除或移动**，否则浏览器重启后扩展会失效；
+> - 同步前请先在浏览器中登录好你要发布的自媒体平台账号；
+> - 如需修改本机通信端口（默认 `19876`），点击浏览器右上角扩展图标即可调整并测试连接。
 
 ---
 
