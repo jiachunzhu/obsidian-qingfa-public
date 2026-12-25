@@ -29,14 +29,14 @@
 ## 安装方式
 
 ### 方式一：通过 GitHub Releases 手动安装（推荐）
-1. 前往本仓库右侧 **[Releases](https://github.com/jiachunzhu/obsidian-qingfa/releases)** 下载最新版本的 `main.js`、`manifest.json`、`styles.css`、`THIRD-PARTY-LICENSES.txt`；
+1. 前往本仓库右侧 **[Releases](https://github.com/jiachunzhu/obsidian-qingfa-public/releases)** 下载最新版本的 `main.js`、`manifest.json`、`styles.css`、`THIRD-PARTY-LICENSES.txt`；
 2. 在你的 Obsidian 知识库中新建目录：`.obsidian/plugins/obsidian-qingfa/`；
 3. 将上述 4 个文件放入该目录；
 4. 重启 Obsidian，在 **设置 → 第三方插件** 中启用 **Obsidian 轻发助手**。
 
 ### 方式二：通过 BRAT 插件一键安装与更新
 1. 在 Obsidian 社区插件市场安装并启用 **BRAT**；
-2. 打开 BRAT 设置 → **Add Beta plugin** → 输入本仓库地址：`jiachunzhu/obsidian-qingfa`；
+2. 打开 BRAT 设置 → **Add Beta plugin** → 输入本仓库地址：`jiachunzhu/obsidian-qingfa-public`；
 3. 点击添加并启用即可，后续可一键检查更新。
 
 ### 配套 Chrome / Edge 透传扩展（可选）
