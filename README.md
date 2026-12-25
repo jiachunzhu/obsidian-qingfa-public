@@ -30,7 +30,7 @@
 
 ### 方式一：通过 GitHub Releases 手动安装（推荐）
 1. 前往本仓库右侧 **[Releases](https://github.com/jiachunzhu/obsidian-qingfa/releases)** 下载最新版本的 `main.js`、`manifest.json`、`styles.css`、`THIRD-PARTY-LICENSES.txt`；
-2. 在你的 Obsidian 知识库中新建目录：`.obsidian/plugins/geo-school-publisher/`；
+2. 在你的 Obsidian 知识库中新建目录：`.obsidian/plugins/obsidian-qingfa/`；
 3. 将上述 4 个文件放入该目录；
 4. 重启 Obsidian，在 **设置 → 第三方插件** 中启用 **Obsidian 轻发助手**。
 
