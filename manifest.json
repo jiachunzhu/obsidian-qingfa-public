@@ -1,0 +1,9 @@
+{
+  "id": "geo-school-publisher",
+  "name": "Obsidian 轻发助手",
+  "version": "4.3.8",
+  "minAppVersion": "1.4.0",
+  "description": "将 Obsidian 笔记按目录精准绑定指纹浏览器窗口（默认比特浏览器，支持自定义），内置公众号排版预览与防串号检测，支持手动存草稿与全自动单图封面发布，一键同步至微信公众号、知乎、百家号、搜狐号、今日头条。",
+  "author": "春歌",
+  "isDesktopOnly": true
+}

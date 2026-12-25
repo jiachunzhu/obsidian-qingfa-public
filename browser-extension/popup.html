@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Obsidian 轻发助手</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 300px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: #1f2937;
+      background: #f8fafc;
+    }
+    .hero {
+      padding: 16px 16px 14px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #9333ea 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .hero-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+      flex-shrink: 0;
+    }
+    .hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .ver-pill {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .hero-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .body {
+      padding: 12px 14px 14px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #9ca3af;
+      flex-shrink: 0;
+    }
+    .dot.ok {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+    .browser-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #4b5563;
+      font-weight: 600;
+    }
+    .card-sub {
+      margin-top: 7px;
+      font-size: 11px;
+      color: #6b7280;
+      line-height: 1.45;
+    }
+    .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      font-size: 12px;
+      color: #4b5563;
+      font-weight: 500;
+    }
+    .field input {
+      width: 106px;
+      padding: 5px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      font-size: 12px;
+      text-align: center;
+      color: #111827;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+    }
+    button {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .hint {
+      font-size: 11px;
+      line-height: 1.55;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <img class="hero-icon" src="icons/icon128.png" alt="Obsidian 轻发助手" />
+    <div class="hero-text">
+      <div class="hero-title-row">
+        <span class="hero-title">Obsidian 轻发助手</span>
+        <span id="verPill" class="ver-pill">v1.1.2</span>
+      </div>
+      <div class="hero-sub">写完即发 · 全平台内容一键发布</div>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="card">
+      <div class="status-row">
+        <div class="status-left">
+          <span id="dot" class="dot"></span>
+          <span id="statusText">正在检测连接...</span>
+        </div>
+        <span id="browserTag" class="browser-tag">--</span>
+      </div>
+      <div class="card-sub">保持开启，回到 Obsidian 即可一键同步发布</div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label for="portInput">本机连接端口</label>
+        <input id="portInput" type="number" min="1024" max="65535" value="19876" />
+      </div>
+      <button id="reconnectBtn">保存端口并重新连接</button>
+    </div>
+
+    <div class="hint">
+      <div style="padding:7px 10px;border-radius:8px;background:#ecfdf5;color:#047857;font-weight:500;">🔒 纯本地安全通信 · 绝不上传账号与隐私数据</div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
