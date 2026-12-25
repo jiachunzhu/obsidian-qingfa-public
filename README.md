@@ -2,7 +2,7 @@
 
 > **写完即发**：深度嵌入 Obsidian 的一站式创作与分发插件——**杂志级公众号排版预览 · 主流平台零图床一键同步 · 全功能图卡工作室**
 
-- **当前版本**：`v4.6.6`
+- **当前版本**：`v4.6.7`
 - **适用系统**：Windows / macOS（Obsidian 桌面端 `1.4.0+`）
 - **官方网站**：https://www.zhishita.cn/qingfa
 - **插件下载（GitHub Releases）**：https://github.com/jiachunzhu/obsidian-qingfa-public/releases/latest
